@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOFTLY, STILL by mxt.</title>
+    <meta name="description" content="馬寶寶的個人藝術空間：畫作、攝影、視覺日記與剪輯習作。">
+    <meta name="author" content="馬寶寶">
+    <meta name="robots" content="index, nofollow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SOFTLY, STILL by mxt.">
+    <meta property="og:description" content="畫作、攝影、視覺日記與剪輯習作。">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=80">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-warm-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-slate-200">
+
+    <!-- 共用導覽列（內容在 site.js） -->
+    <script src="site.js" data-part="nav" data-no-links></script>
+
+    <!-- 左：滿版大圖 / 右：滾輪捲動的分類選單 -->
+    <main id="home" class="grid md:grid-cols-2 flex-grow">
+        <div class="bg-warm-50 h-[48vh] min-h-[340px] md:h-[calc(100vh-72px)] md:min-h-[520px] flex items-center justify-center px-8 md:px-0 py-4 md:py-6">
+            <!-- 畫廊裱框：照片周圍留白，輪播切換（置於左半邊正中央） -->
+            <div class="flex flex-col items-center">
+                <div id="frame" class="bg-white border border-warm-200 p-2 md:p-3 shadow-[0_1px_3px_rgba(51,49,48,0.06)]">
+                    <div id="stage" class="relative w-full h-full overflow-hidden bg-warm-100"></div>
+                </div>
+                <div id="dots" class="flex items-center gap-1 mt-4 h-6 flex-shrink-0" aria-label="照片切換"></div>
+            </div>
+        </div>
+
+        <nav id="picker" aria-label="作品分類"
+             class="h-[50vh] min-h-[360px] md:h-[calc(100vh-72px)] md:min-h-[520px] overflow-y-auto snap-y snap-mandatory">
+            <div class="h-[37.5%]" aria-hidden="true"></div>
+
+            <a href="artwork.html" class="picker-item snap-center h-1/4 flex flex-col justify-center px-8 md:pl-0 md:pr-6 transition-opacity duration-200 focus-visible:underline outline-none">
+                <h2 class="font-serif text-[30px] text-slate-900 tracking-[0.06em]">Artwork</h2>
+            </a>
+            <a href="photography.html" class="picker-item snap-center h-1/4 flex flex-col justify-center px-8 md:pl-0 md:pr-6 transition-opacity duration-200 focus-visible:underline outline-none">
+                <h2 class="font-serif text-[30px] text-slate-900 tracking-[0.06em]">Photography</h2>
+            </a>
+            <a href="visual-diary.html" class="picker-item snap-center h-1/4 flex flex-col justify-center px-8 md:pl-0 md:pr-6 transition-opacity duration-200 focus-visible:underline outline-none">
+                <h2 class="font-serif text-[30px] text-slate-900 tracking-[0.06em]">Visual diary</h2>
+            </a>
+            <a href="editing-studies.html" class="picker-item snap-center h-1/4 flex flex-col justify-center px-8 md:pl-0 md:pr-6 transition-opacity duration-200 focus-visible:underline outline-none">
+                <h2 class="font-serif text-[30px] text-slate-900 tracking-[0.06em]">Editing studies</h2>
+            </a>
+
+            <div class="h-[37.5%]" aria-hidden="true"></div>
+        </nav>
+    </main>
+
+    <style>
+        /* --fh：畫框高度；--fw：畫框寬度（4:5）。桌機版另外限制不超出左半邊 */
+        #home { --fh: max(268px, calc(48vh - 72px)); --fw: calc(var(--fh) * 0.8); }
+        #frame { height: var(--fh); aspect-ratio: 4 / 5; }
+        @media (min-width: 768px) {
+            #home { --fh: min(max(432px, calc(100vh - 160px)), calc((50vw - 80px) * 1.25)); }
+            /* 把右側選項整塊往左拉，文字左緣落在畫框右邊框 + 40px（調整間隔就改 40px） */
+            #picker { margin-left: calc(-1 * (50% - var(--fw) / 2 - 40px)); }
+        }
+        #picker { scrollbar-width: none; }
+        #picker::-webkit-scrollbar { display: none; }
+    </style>
+    <script>
+        // 離中線越近的選項越清楚，其他選項變淡
+        (function () {
+            var picker = document.getElementById('picker');
+            var items = Array.prototype.slice.call(picker.querySelectorAll('.picker-item'));
+            function update() {
+                var r = picker.getBoundingClientRect();
+                var center = r.top + r.height / 2;
+                items.forEach(function (el) {
+                    var b = el.getBoundingClientRect();
+                    var d = Math.abs(b.top + b.height / 2 - center) / b.height;
+                    el.style.opacity = Math.max(0.2, 1 - d * 0.75).toFixed(2);
+                });
+            }
+            picker.addEventListener('scroll', function () { requestAnimationFrame(update); });
+            window.addEventListener('resize', update);
+            window.addEventListener('load', update);
+            update();
+        })();
+    </script>
+
+    <script>
+        // 左側畫廊輪播：把 10 張照片的路徑放進 PHOTOS（目前是暫時的示意照片）
+        // 換成自己的照片：例如 'photos/01.jpg'，圖檔放在與 index.html 同一層的 photos 資料夾
+        (function () {
+            var PHOTOS = [
+                'index_pic/1.jpg',
+                'index_pic/2.jpg',
+                'index_pic/3.jpg',
+                'index_pic/4.jpg',
+                'index_pic/5.jpg',
+                'index_pic/6.jpg',
+                'index_pic/7.jpg',
+                'index_pic/8.jpg',
+                'index_pic/9.jpg',
+                'index_pic/10.jpg',
+            ];
+            var INTERVAL = 5000;   // 每張停留毫秒數
+            var stage = document.getElementById('stage');
+            var dots = document.getElementById('dots');
+            var frame = document.getElementById('frame');
+            var cur = 0, timer = null;
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function imgs() { return Array.prototype.slice.call(stage.children); }
+
+            function renderDots() {
+                var n = imgs().length;
+                dots.innerHTML = '';
+                for (var i = 0; i < n; i++) {
+                    (function (i) {
+                        var b = document.createElement('button');
+                        b.type = 'button';
+                        b.setAttribute('aria-label', '第 ' + (i + 1) + ' 張');
+                        b.className = 'py-2 px-0.5';
+                        b.innerHTML = '<span class="dot block w-5 h-px bg-slate-300 transition-colors"></span>';
+                        b.addEventListener('click', function () { show(i); restart(); });
+                        dots.appendChild(b);
+                    })(i);
+                }
+                show(cur);
+            }
+
+            function show(n) {
+                var list = imgs();
+                if (!list.length) return;
+                cur = (n + list.length) % list.length;
+                list.forEach(function (el, i) { el.style.opacity = i === cur ? '1' : '0'; });
+                Array.prototype.forEach.call(dots.querySelectorAll('.dot'), function (d, i) {
+                    d.className = 'dot block w-5 transition-colors ' + (i === cur ? 'h-[2px] bg-slate-800' : 'h-px bg-slate-300');
+                });
+            }
+
+            function restart() {
+                clearInterval(timer);
+                if (!reduce) timer = setInterval(function () { show(cur + 1); }, INTERVAL);
+            }
+
+            PHOTOS.forEach(function (src, i) {
+                var img = new Image();
+                img.alt = '作品照片 ' + (i + 1);
+                img.className = 'absolute inset-0 w-full h-full object-cover transition-opacity duration-[1400ms] ease-in-out';
+                img.style.opacity = '0';
+                img.onerror = function () { img.remove(); renderDots(); };  // 載入失敗的照片自動略過
+                img.src = src;
+                stage.appendChild(img);
+            });
+
+            renderDots();
+            restart();
+            frame.addEventListener('mouseenter', function () { clearInterval(timer); });
+            frame.addEventListener('mouseleave', restart);
+        })();
+    </script>
+
+    <!-- 共用頁尾（內容在 site.js） -->
+    <script src="site.js" data-part="footer"></script>
+</body>
+</html>
