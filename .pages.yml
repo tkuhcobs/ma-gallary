@@ -22,10 +22,6 @@ media:
     rename: safe
     maxsize: 10MB
 
-settings:
-  commit:
-    identity: user
-
 components:
   work:
     type: object
