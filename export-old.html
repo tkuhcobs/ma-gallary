@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>匯出舊內容</title>
+<style>body{font:16px/1.7 sans-serif;max-width:40rem;margin:3rem auto;padding:0 1.5rem;color:#333130}button{font:inherit;padding:.5rem 1.25rem}</style>
+</head>
+<body>
+<h1>匯出舊內容</h1>
+<p>舊版網頁的「新增項目」只存在這個瀏覽器裡。這一頁只讀取並下載，不會刪除或上傳任何東西。搬完後可以刪掉這個檔案。</p>
+<ul id="list"></ul>
+<button id="save" type="button" hidden>下載 old-items.json</button>
+<script>
+var found = {};
+['artwork', 'visual-diary', 'editing-studies'].forEach(function (key) {
+    var raw = localStorage.getItem('showcase_items_' + key);
+    var li = document.createElement('li');
+    var items = null;
+    try { items = JSON.parse(raw); } catch (e) {}
+    if (raw) found[key] = items || raw;
+    li.textContent = key + '：' + (Array.isArray(items) ? items.length + ' 個項目（' + items.map(function (i) { return i.title; }).join('、') + '）' : raw ? '有資料' : '這個瀏覽器沒有舊內容');
+    document.getElementById('list').appendChild(li);
+});
+var btn = document.getElementById('save');
+btn.hidden = !Object.keys(found).length;
+btn.addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(found, null, 2)], { type: 'application/json' }));
+    a.download = 'old-items.json';
+    a.click();
+});
+</script>
+</body>
+</html>

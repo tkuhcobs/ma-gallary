@@ -52,44 +52,10 @@
         </div>
     </div>
 
+    <!-- 內容在 data/photography.json，用 Pages CMS 編輯 -->
+    <script src="content.js"></script>
     <script>
-        /* ========= 相簿資料（在這裡新增、修改相簿）=========
-         * 每個相簿是一個資料夾，程式會自動抓取裡面所有照片（依檔名字母順序，不用改檔名）：
-         *    { title: '旅行', date: '2026.10.01', folder: 'photography/travel', cover: 'IMG_0123.jpg' }
-         *
-         * - title ：相簿大標題
-         * - date  ：標題下方的小字日期，可留空 ''
-         * - folder：資料夾路徑（相對於本檔，用正斜線 /）
-         * - cover ：PHOTOGRAPHY 頁面上顯示的封面，填該資料夾裡的檔名；留空 '' 則用排序後的第一張
-         * - 能不能「自動列出資料夾內容」取決於網站放在哪裡，請看下方「資料夾自動列出」的說明
-         * 新增相簿：複製一組 { ... } 貼在清單裡，記得前一組結尾要有逗號。 */
-        var ALBUMS = [
-            { title: '狗勾', date: '2026.09.21', folder: 'photography/dog1', cover: '2.jpg' },
-            { title: '狗勾', date: '2026.09.21', folder: 'photography/cat1', cover: '3.jpg' },
-            { title: '貓咪', date: '2026.08.15', folder: 'photography/bruce1', cover: '4.jpg' },
-            { title: '狗勾', date: '2026.09.21', folder: 'photography/dog', cover: '5.jpg' },
-            { title: '貓咪', date: '2026.08.15', folder: 'photography/cat', cover: '6.jpg' },
-            { title: '男朋友', date: '2026.07.02', folder: 'photography/bruce', cover: '1.jpg' }
-        ];
-
-        /* ========= 以下為程式，一般不需要修改 ========= */
         (function () {
-            var EXTS = ['jpg', 'jpeg', 'png', 'webp'];   // 資料夾模式支援的副檔名
-            var BATCH = 6;                               // 一次同時檢查幾個編號
-            var MAX_PHOTOS = 300;
-            var IMG_RE = /\.(jpe?g|png|webp|gif|avif)$/i;
-
-            /* ---- 資料夾自動列出（A 寫法）----
-             * 瀏覽器不能直接讀取資料夾，所以靠網站主機提供清單，依序嘗試：
-             *  1. 主機有開啟「目錄列表」（Apache / nginx 的 autoindex 等）：自動讀取，不需設定
-             *  2. 網站放在 GitHub Pages：填下面的 GITHUB_REPO，會透過 GitHub 讀取資料夾內容
-             *  3. 以上都不行（例如直接雙擊 HTML 檔、Netlify、Vercel）：退回「1.jpg、2.jpg…」編號模式
-             * GITHUB_REPO 例：'myname/my-site'（儲存庫必須是公開的）
-             * GITHUB_BRANCH 留空使用預設分支；GITHUB_PATH_PREFIX：網站不在儲存庫根目錄時，填網站所在的子資料夾 */
-            var GITHUB_REPO = 'tkuhcobs/ma-gallary';
-            var GITHUB_BRANCH = '';
-            var GITHUB_PATH_PREFIX = '';
-
             var gallery = document.getElementById('gallery');
             var modal = document.getElementById('albumModal');
             var panel = document.getElementById('albumPanel');
@@ -98,7 +64,7 @@
             var dateEl = document.getElementById('albumDate');
             var msgEl = document.getElementById('albumMsg');
             var photosEl = document.getElementById('albumPhotos');
-            var lastTrigger = null, token = 0;
+            var lastTrigger = null;
 
             function makeImg(src, alt, cls) {
                 var img = new Image();
@@ -109,186 +75,47 @@
                 return img;
             }
 
-            // ---- 資料夾模式 ----
-            function base(folder) { return folder.replace(/\/+$/, ''); }
-            function isPath(x) { return /^(https?:|data:)/.test(x) || x.indexOf('/') !== -1; }
-            function natural(a, b) { return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }); }
-
-            function cacheGet(k) { try { return JSON.parse(sessionStorage.getItem('photoList:' + k)); } catch (e) { return null; } }
-            function cacheSet(k, v) { try { sessionStorage.setItem('photoList:' + k, JSON.stringify(v)); } catch (e) {} }
-
-            // 方法 1：主機的目錄列表頁
-            function fromIndex(folder) {
-                if (!/^https?:$/.test(location.protocol) || !window.fetch) return Promise.resolve(null);
-                return fetch(base(folder) + '/').then(function (r) { return r.ok ? r.text() : null; }).then(function (t) {
-                    if (!t) return null;
-                    var doc = new DOMParser().parseFromString(t, 'text/html');
-                    var seen = {}, items = [];
-                    Array.prototype.forEach.call(doc.querySelectorAll('a[href]'), function (a) {
-                        var seg = (a.getAttribute('href') || '').split(/[?#]/)[0].split('/').pop();
-                        var name = seg; try { name = decodeURIComponent(seg); } catch (e) {}
-                        if (name && IMG_RE.test(name) && !seen[name]) { seen[name] = 1; items.push({ name: name, url: base(folder) + '/' + seg }); }
-                    });
-                    if (!items.length) return null;
-                    items.sort(function (x, y) { return natural(x.name, y.name); });
-                    return items.map(function (x) { return x.url; });
-                }).catch(function () { return null; });
-            }
-
-            // 方法 2：GitHub 儲存庫的資料夾內容
-            function fromGithub(folder) {
-                if (!GITHUB_REPO || !window.fetch) return Promise.resolve(null);
-                var path = (GITHUB_PATH_PREFIX ? base(GITHUB_PATH_PREFIX) + '/' : '') + base(folder).replace(/^\.\//, '');
-                var api = 'https://api.github.com/repos/' + GITHUB_REPO + '/contents/' +
-                          path.split('/').map(encodeURIComponent).join('/') +
-                          (GITHUB_BRANCH ? '?ref=' + encodeURIComponent(GITHUB_BRANCH) : '');
-                return fetch(api).then(function (r) { return r.ok ? r.json() : null; }).then(function (arr) {
-                    if (!Array.isArray(arr)) return null;
-                    var names = arr.filter(function (f) { return f.type === 'file' && IMG_RE.test(f.name); })
-                                   .map(function (f) { return f.name; }).sort(natural);
-                    return names.length ? names.map(function (n) { return base(folder) + '/' + encodeURIComponent(n); }) : null;
-                }).catch(function () { return null; });
-            }
-
-            // 取得資料夾內照片清單（找不到回傳 null）；同一頁只查一次，並暫存避免重複請求
-            function getList(album) {
-                if (!album._listP) {
-                    var cached = cacheGet(album.folder);
-                    album._listP = cached && cached.length ? Promise.resolve(cached)
-                        : fromIndex(album.folder).then(function (l) { return l || fromGithub(album.folder); })
-                            .then(function (l) { if (l) cacheSet(album.folder, l); return l; });
-                }
-                return album._listP;
-            }
-
-            // 方法 3（備案）：依 1.jpg、2.jpg… 編號一張張試著載入
-            function probe(url) {
-                return new Promise(function (resolve) {
-                    var i = new Image();
-                    i.onload = function () { resolve(url); };
-                    i.onerror = function () { resolve(null); };
-                    i.src = url;
-                });
-            }
-            function findPhoto(folder, n) {
-                var names = ['' + n];
-                if (n < 10) names.push('0' + n);
-                var urls = [];
-                names.forEach(function (nm) {
-                    EXTS.forEach(function (e) { urls.push(base(folder) + '/' + nm + '.' + e); });
-                });
-                return Promise.all(urls.map(probe)).then(function (r) {
-                    for (var i = 0; i < r.length; i++) if (r[i]) return r[i];
-                    return null;
-                });
-            }
-
-            // 封面：回傳 Promise<路徑 或 null>
-            function resolveCover(album) {
-                var c = album.cover;
-                if (c && typeof c === 'string') {
-                    return Promise.resolve(isPath(c) ? c : base(album.folder) + '/' + c);
-                }
-                if (typeof c === 'number') return findPhoto(album.folder, c);
-                return getList(album).then(function (l) { return l && l.length ? l[0] : findPhoto(album.folder, 1); });
-            }
-
-            // 相簿所有照片
-            function listPhotos(album, active, add, finish) {
-                getList(album).then(function (list) {
-                    if (!active()) return;
-                    if (list && list.length) {
-                        list.slice(0, MAX_PHOTOS).forEach(add);
-                        return finish(list.length);
-                    }
-                    // 退回編號模式
-                    var found = [];
-                    (function step(start) {
-                        var jobs = [];
-                        for (var i = 0; i < BATCH; i++) jobs.push(findPhoto(album.folder, start + i));
-                        Promise.all(jobs).then(function (res) {
-                            if (!active()) return;
-                            for (var i = 0; i < res.length; i++) {
-                                if (!res[i] || found.length >= MAX_PHOTOS) return finish(found.length);
-                                found.push(res[i]);
-                                add(res[i]);
-                            }
-                            step(start + BATCH);
-                        });
-                    })(1);
-                });
-            }
-
             // ---- 封面牆 ----
-            var failed = [], remaining = ALBUMS.length;
-            ALBUMS.forEach(function (album) {
-                var btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'group block w-full mb-2 break-inside-avoid overflow-hidden rounded-sm bg-warm-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-800';
-                btn.setAttribute('aria-label', '開啟相簿：' + album.title);
-                btn.addEventListener('click', function () { openAlbum(album, btn); });
-                gallery.appendChild(btn);
-
-                resolveCover(album).then(function (src) {
-                    if (!src) { fail(album, '（無法取得 ' + album.folder + ' 的照片清單）'); return; }
-                    var img = makeImg(src, album.title, 'block w-full h-auto transition duration-500 ease-out group-hover:opacity-85 group-hover:scale-[1.02]');
-                    img.loading = 'eager';
-                    img.onload = settle;
-                    img.onerror = function () { fail(album, src); };   // 載入失敗的封面自動略過
-                    btn.appendChild(img);
-                });
-
-                function fail(a, what) {
-                    btn.remove();
-                    failed.push(what);
-                    if (window.console) console.warn('[PHOTOGRAPHY] 找不到相簿「' + a.title + '」的封面：' + what);
-                    settle();
-                }
-            });
-
-            // 全部相簿都載入失敗時，在頁面上顯示檢查提示（方便找出路徑問題）
-            function settle() {
-                if (--remaining > 0 || gallery.children.length) return;
+            function showMsg(text) {
                 var box = document.getElementById('galleryMsg');
+                box.textContent = text;
                 box.classList.remove('hidden');
-                box.innerHTML = '';
-                var p = document.createElement('p');
-                p.textContent = '沒有找到任何相簿封面。請檢查：① 資料夾要放在與 photography.html 同一層的位置；② 封面檔名（含副檔名）要和實際檔案完全一致；③ cover 留空時，需要網站主機支援自動列出資料夾內容。程式嘗試讀取的位置：';
-                box.appendChild(p);
-                failed.forEach(function (f) {
-                    var li = document.createElement('p');
-                    li.className = 'mt-1 text-slate-400';
-                    li.textContent = f;
-                    box.appendChild(li);
-                });
             }
+
+            loadContent('data/photography.json').then(function (data) {
+                var albums = data.albums || [];
+                if (!albums.length) return showMsg('目前沒有任何相簿');
+                albums.forEach(function (album) {
+                    var photos = (album.photos || []).map(mediaUrl);
+                    var cover = mediaUrl(album.cover) || photos[0];
+                    if (!cover) return;   // 還沒放照片的相簿先不顯示
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'group block w-full mb-2 break-inside-avoid overflow-hidden rounded-sm bg-warm-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-800';
+                    btn.setAttribute('aria-label', '開啟相簿：' + (album.title || ''));
+                    btn.addEventListener('click', function () { openAlbum(album, photos, btn); });
+                    var img = makeImg(cover, album.title || '', 'block w-full h-auto transition duration-500 ease-out group-hover:opacity-85 group-hover:scale-[1.02]');
+                    img.loading = 'eager';
+                    img.onerror = function () { btn.remove(); };   // 載入失敗的封面自動略過
+                    btn.appendChild(img);
+                    gallery.appendChild(btn);
+                });
+            }).catch(function () { showMsg(LOAD_ERROR); });
 
             // ---- 相簿彈出視窗 ----
-            function openAlbum(album, trigger) {
-                var my = ++token;
+            function openAlbum(album, photos, trigger) {
                 lastTrigger = trigger;
                 titleEl.textContent = album.title || '';
                 dateEl.textContent = album.date || '';
                 dateEl.style.display = album.date ? '' : 'none';
                 photosEl.innerHTML = '';
-                msgEl.textContent = '載入中…';
-                msgEl.classList.remove('hidden');
-
-                listPhotos(album,
-                    function () { return my === token; },
-                    function (src) {
-                        msgEl.classList.add('hidden');
-                        var img = makeImg(src, (album.title || '') + ' ' + (photosEl.children.length + 1), 'block w-full h-auto mb-2 break-inside-avoid rounded-sm bg-warm-100');
-                        img.onerror = function () { img.remove(); };
-                        photosEl.appendChild(img);
-                    },
-                    function (count) {
-                        if (my !== token) return;
-                        if (count === 0) {
-                            msgEl.textContent = '找不到照片。請確認資料夾路徑；若網站主機無法列出資料夾內容，請參考程式上方「資料夾自動列出」的說明。';
-                            msgEl.classList.remove('hidden');
-                        }
-                    });
+                msgEl.textContent = '這個相簿還沒有照片';
+                msgEl.classList.toggle('hidden', photos.length > 0);
+                photos.forEach(function (src, i) {
+                    var img = makeImg(src, (album.title || '') + ' ' + (i + 1), 'block w-full h-auto mb-2 break-inside-avoid rounded-sm bg-warm-100');
+                    img.onerror = function () { img.remove(); };
+                    photosEl.appendChild(img);
+                });
 
                 panel.scrollTop = 0;
                 modal.classList.remove('hidden');
@@ -303,7 +130,6 @@
             }
 
             function closeAlbum() {
-                token++;   // 中止尚未完成的照片載入
                 modal.classList.add('opacity-0');
                 panel.classList.remove('scale-100');
                 panel.classList.add('scale-95');

@@ -1,0 +1,114 @@
+# Pages CMS 後台設定：https://app.pagescms.org
+media:
+  - name: works
+    label: 作品照片
+    input: works
+    output: /works
+    categories: [image]
+    rename: safe
+    maxsize: 10MB
+  - name: photography
+    label: 攝影相簿照片
+    input: photography
+    output: /photography
+    categories: [image]
+    rename: safe
+    maxsize: 10MB
+  - name: home
+    label: 首頁照片
+    input: index_pic
+    output: /index_pic
+    categories: [image]
+    rename: safe
+    maxsize: 10MB
+
+settings:
+  commit:
+    identity: user
+
+components:
+  work:
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{index}. {title}"
+    fields:
+      - { name: title, label: 主標題, type: string, required: true }
+      - { name: subtitle, label: 副標題／日期, type: string }
+      - name: image
+        label: 列表小圖
+        description: 留空會用第一張作品照片
+        type: image
+        options: { media: works }
+      - name: imageUrl
+        label: 列表小圖網址
+        description: 選填。圖片在別的網站時才填，有上傳小圖時不會使用
+        type: string
+      - { name: description, label: 文字內容, type: text }
+      - name: photos
+        label: 作品照片
+        type: image
+        options: { media: works, multiple: true }
+      - name: youtube
+        label: YouTube 影片連結
+        description: 影片請先上傳到 YouTube，再把連結貼在這裡
+        type: string
+
+content:
+  - name: home
+    label: 首頁輪播照片
+    type: file
+    path: data/home.json
+    operations: false
+    fields:
+      - name: photos
+        label: 照片
+        type: image
+        options: { media: home, multiple: true }
+  - name: artwork
+    label: Artwork
+    type: file
+    path: data/artwork.json
+    operations: false
+    fields:
+      - { name: items, label: 作品, component: work }
+  - name: photography
+    label: Photography
+    type: file
+    path: data/photography.json
+    operations: false
+    fields:
+      - name: albums
+        label: 相簿
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - { name: title, label: 相簿名稱, type: string, required: true }
+          - { name: date, label: 日期, type: string, description: 例如 2026.10.01 }
+          - name: cover
+            label: 封面
+            description: 留空會用第一張照片
+            type: image
+            options: { media: photography }
+          - name: photos
+            label: 照片
+            type: image
+            options: { media: photography, multiple: true }
+  - name: visual-diary
+    label: Visual Diary
+    type: file
+    path: data/visual-diary.json
+    operations: false
+    fields:
+      - { name: items, label: 項目, component: work }
+  - name: editing-studies
+    label: Editing Studies
+    type: file
+    path: data/editing-studies.json
+    operations: false
+    fields:
+      - { name: items, label: 項目, component: work }

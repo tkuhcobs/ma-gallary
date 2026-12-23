@@ -1,10 +1,10 @@
 /* 【全站只需要這一個共用檔案，請與 HTML 放在同一個資料夾】
  * 共用頂列（Logo / 標題 / 作者）、分類導覽列與頁尾
  * 用法：在頁面中放
- *   <script src="site.js" data-part="nav" data-current="artwork" data-add></script>
+ *   <script src="site.js" data-part="nav" data-current="artwork"></script>
  *   <script src="site.js" data-part="footer" data-current="artwork"></script>
  * data-no-links：只顯示頂列、不顯示分類導覽列（首頁用）
- * data-current：目前頁面的 key（首頁留空）；data-add：顯示「新增項目」按鈕
+ * data-current：目前頁面的 key（首頁留空）
  * data-no-home：頁尾不顯示「回到首頁」連結
  * 新增或改名分類頁時，修改下方 PAGES。
  */
@@ -75,11 +75,6 @@
             return '<a href="' + p.href + '" class="' + cls + ' pb-0.5 whitespace-nowrap transition">' + p.label + '</a>';
         }).join('');
 
-        var addBtn = s.hasAttribute('data-add')
-            ? '<button id="openAddModalBtn" class="flex-shrink-0 inline-flex items-center space-x-2 text-xs font-medium uppercase tracking-widest text-slate-700 hover:text-slate-900 bg-white border border-warm-200 hover:border-slate-400 px-4 py-2 rounded-full shadow-sm transition-all duration-200 hover:shadow">' +
-              '<i class="fa-solid fa-plus text-xs"></i><span>新增項目</span></button>'
-            : '';
-
         var logoSvg =
             '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
               '<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.2"/>' +
@@ -106,7 +101,6 @@
                 '<nav class="sticky top-0 z-30 backdrop-blur-md bg-warm-50/80 border-b border-warm-200/60">' +
                   '<div class="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between gap-4">' +
                     '<div class="flex items-center space-x-5 md:space-x-8 text-[11px] md:text-xs font-medium uppercase tracking-widest overflow-x-auto">' + links + '</div>' +
-                    addBtn +
                   '</div>' +
                 '</nav>';
         }

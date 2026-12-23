@@ -1,0 +1,104 @@
+{
+  "albums": [
+    {
+      "title": "狗勾",
+      "date": "2026.09.21",
+      "cover": "/photography/dog1/2.jpg",
+      "photos": [
+        "/photography/dog1/1.jpg",
+        "/photography/dog1/2.jpg",
+        "/photography/dog1/3.jpg",
+        "/photography/dog1/4.jpg",
+        "/photography/dog1/5.jpg",
+        "/photography/dog1/6.jpg",
+        "/photography/dog1/7.jpg",
+        "/photography/dog1/8.jpg",
+        "/photography/dog1/9.jpg",
+        "/photography/dog1/10.jpg"
+      ]
+    },
+    {
+      "title": "狗勾",
+      "date": "2026.09.21",
+      "cover": "/photography/cat1/3.jpg",
+      "photos": [
+        "/photography/cat1/1.jpg",
+        "/photography/cat1/2.jpg",
+        "/photography/cat1/3.jpg",
+        "/photography/cat1/4.jpg",
+        "/photography/cat1/5.jpg",
+        "/photography/cat1/6.jpg",
+        "/photography/cat1/7.jpg",
+        "/photography/cat1/8.jpg",
+        "/photography/cat1/9.jpg",
+        "/photography/cat1/10.jpg",
+        "/photography/cat1/11.jpg",
+        "/photography/cat1/12.jpg"
+      ]
+    },
+    {
+      "title": "貓咪",
+      "date": "2026.08.15",
+      "cover": "/photography/bruce1/4.jpg",
+      "photos": [
+        "/photography/bruce1/1.jpg",
+        "/photography/bruce1/2.jpg",
+        "/photography/bruce1/3.jpg",
+        "/photography/bruce1/4.jpg",
+        "/photography/bruce1/5.jpg",
+        "/photography/bruce1/6.jpg",
+        "/photography/bruce1/7.jpg"
+      ]
+    },
+    {
+      "title": "狗勾",
+      "date": "2026.09.21",
+      "cover": "/photography/dog/5.jpg",
+      "photos": [
+        "/photography/dog/1.jpg",
+        "/photography/dog/2.jpg",
+        "/photography/dog/3.jpg",
+        "/photography/dog/4.jpg",
+        "/photography/dog/5.jpg",
+        "/photography/dog/6.jpg",
+        "/photography/dog/7.jpg",
+        "/photography/dog/8.jpg",
+        "/photography/dog/9.jpg",
+        "/photography/dog/10.jpg"
+      ]
+    },
+    {
+      "title": "貓咪",
+      "date": "2026.08.15",
+      "cover": "/photography/cat/6.jpg",
+      "photos": [
+        "/photography/cat/1.jpg",
+        "/photography/cat/2.jpg",
+        "/photography/cat/3.jpg",
+        "/photography/cat/4.jpg",
+        "/photography/cat/5.jpg",
+        "/photography/cat/6.jpg",
+        "/photography/cat/7.jpg",
+        "/photography/cat/8.jpg",
+        "/photography/cat/9.jpg",
+        "/photography/cat/10.jpg",
+        "/photography/cat/11.jpg",
+        "/photography/cat/12.jpg"
+      ]
+    },
+    {
+      "title": "男朋友",
+      "date": "2026.07.02",
+      "cover": "/photography/bruce/1.jpg",
+      "photos": [
+        "/photography/bruce/1.jpg",
+        "/photography/bruce/2.jpg",
+        "/photography/bruce/3.jpg",
+        "/photography/bruce/4.jpg",
+        "/photography/bruce/5.jpg",
+        "/photography/bruce/6.jpg",
+        "/photography/bruce/7.jpg"
+      ]
+    }
+  ]
+}
