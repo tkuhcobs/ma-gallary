@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth">
+<html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,149 +7,44 @@
     <meta name="description" content="馬寶寶的攝影作品。">
     <meta name="author" content="馬寶寶">
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#FAF9F6">
     <meta property="og:type" content="website">
     <meta property="og:title" content="PHOTOGRAPHY | SOFTLY, STILL by mxt.">
     <meta property="og:description" content="馬寶寶的攝影作品。">
+    <meta property="og:image" content="https://tkuhcobs.github.io/ma-gallary/photography/dog/5.jpg">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Noto+Sans+TC:wght@400&family=Noto+Serif+TC:wght@400&display=swap">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
-<body class="bg-warm-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-slate-200">
+<body>
+    <script src="site.js?v=2" data-part="nav" data-current="photography"></script>
 
-    <!-- 共用頂列（內容在 site.js） -->
-    <script src="site.js" data-part="nav" data-current="photography"></script>
-
-    <!-- 標題：與頂列的間隔和首頁相同（桌機 24px、手機 16px，從分類導覽列下緣算起） -->
-    <header class="max-w-4xl mx-auto px-6 pt-4 md:pt-6 pb-4 md:pb-6 w-full">
-        <h1 class="font-serif text-3xl md:text-4xl text-slate-900 font-normal tracking-[0.06em]">PHOTOGRAPHY</h1>
-    </header>
-
-    <!-- 相簿封面牆（Unsplash 式的瀑布流，只顯示照片） -->
-    <main class="max-w-4xl mx-auto px-6 pb-24 w-full flex-grow">
-        <div id="gallery" class="columns-2 sm:columns-3 gap-2"></div>
-        <div id="galleryMsg" class="hidden text-sm text-slate-500 font-light leading-relaxed"></div>
+    <main id="main">
+        <header class="title">
+            <h1>Photography</h1>
+            <p>攝影</p>
+        </header>
+        <div id="albums" class="albums"></div>
     </main>
 
-    <!-- 相簿彈出視窗 -->
-    <div id="albumModal" class="fixed inset-0 z-50 hidden items-start md:items-center justify-center p-0 md:p-6 bg-slate-900/50 backdrop-blur-sm opacity-0 transition-opacity duration-300"
-         role="dialog" aria-modal="true" aria-labelledby="albumTitle">
-        <div id="albumPanel" class="relative bg-warm-50 w-full max-w-4xl h-full md:h-auto md:max-h-[90vh] overflow-y-auto md:rounded-2xl shadow-2xl border border-warm-200/80 transform scale-95 transition-transform duration-300">
-            <div class="sticky top-0 z-10 h-0">
-                <button id="albumClose" type="button" aria-label="關閉相簿"
-                        class="absolute right-4 top-4 w-9 h-9 rounded-full bg-white/90 border border-warm-200 text-slate-500 hover:text-slate-900 shadow-sm flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark text-sm"></i>
-                </button>
-            </div>
-            <div class="px-6 md:px-10 pt-14 pb-6 md:pb-8">
-                <h2 id="albumTitle" class="font-serif text-3xl md:text-5xl text-slate-900 font-normal leading-tight pr-10"></h2>
-                <p id="albumDate" class="text-xs md:text-sm tracking-widest text-slate-400 mt-3"></p>
-            </div>
-            <p id="albumMsg" class="hidden px-6 md:px-10 pb-6 text-sm text-slate-400 font-light"></p>
-            <div id="albumPhotos" class="columns-2 md:columns-3 gap-2 px-6 md:px-10 pb-10"></div>
-        </div>
-    </div>
+    <script src="site.js?v=2" data-part="footer"></script>
+
+    <!-- 全螢幕相簿 -->
+    <dialog id="sheet" class="sheet" aria-labelledby="sheetTitle">
+        <div class="sheet-close"><button id="sheetClose" type="button" class="icon" aria-label="關閉相簿"></button></div>
+        <header class="title">
+            <h2 id="sheetTitle"></h2>
+            <p id="sheetDate"></p>
+        </header>
+        <div id="wall" class="wall"></div>
+    </dialog>
 
     <!-- 內容在 data/photography.json，用 Pages CMS 編輯 -->
-    <script src="content.js"></script>
-    <script>
-        (function () {
-            var gallery = document.getElementById('gallery');
-            var modal = document.getElementById('albumModal');
-            var panel = document.getElementById('albumPanel');
-            var closeBtn = document.getElementById('albumClose');
-            var titleEl = document.getElementById('albumTitle');
-            var dateEl = document.getElementById('albumDate');
-            var msgEl = document.getElementById('albumMsg');
-            var photosEl = document.getElementById('albumPhotos');
-            var lastTrigger = null;
-
-            function makeImg(src, alt, cls) {
-                var img = new Image();
-                img.src = src;
-                img.alt = alt;
-                img.loading = 'lazy';
-                img.className = cls;
-                return img;
-            }
-
-            // ---- 封面牆 ----
-            function showMsg(text) {
-                var box = document.getElementById('galleryMsg');
-                box.textContent = text;
-                box.classList.remove('hidden');
-            }
-
-            loadContent('data/photography.json').then(function (data) {
-                var albums = data.albums || [];
-                if (!albums.length) return showMsg('目前沒有任何相簿');
-                albums.forEach(function (album) {
-                    var photos = (album.photos || []).map(mediaUrl);
-                    var cover = mediaUrl(album.cover) || photos[0];
-                    if (!cover) return;   // 還沒放照片的相簿先不顯示
-                    var btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'group block w-full mb-2 break-inside-avoid overflow-hidden rounded-sm bg-warm-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-800';
-                    btn.setAttribute('aria-label', '開啟相簿：' + (album.title || ''));
-                    btn.addEventListener('click', function () { openAlbum(album, photos, btn); });
-                    var img = makeImg(cover, album.title || '', 'block w-full h-auto transition duration-500 ease-out group-hover:opacity-85 group-hover:scale-[1.02]');
-                    img.loading = 'eager';
-                    img.onerror = function () { btn.remove(); };   // 載入失敗的封面自動略過
-                    btn.appendChild(img);
-                    gallery.appendChild(btn);
-                });
-            }).catch(function () { showMsg(LOAD_ERROR); });
-
-            // ---- 相簿彈出視窗 ----
-            function openAlbum(album, photos, trigger) {
-                lastTrigger = trigger;
-                titleEl.textContent = album.title || '';
-                dateEl.textContent = album.date || '';
-                dateEl.style.display = album.date ? '' : 'none';
-                photosEl.innerHTML = '';
-                msgEl.textContent = '這個相簿還沒有照片';
-                msgEl.classList.toggle('hidden', photos.length > 0);
-                photos.forEach(function (src, i) {
-                    var img = makeImg(src, (album.title || '') + ' ' + (i + 1), 'block w-full h-auto mb-2 break-inside-avoid rounded-sm bg-warm-100');
-                    img.onerror = function () { img.remove(); };
-                    photosEl.appendChild(img);
-                });
-
-                panel.scrollTop = 0;
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                document.body.style.overflow = 'hidden';
-                requestAnimationFrame(function () {
-                    modal.classList.remove('opacity-0');
-                    panel.classList.remove('scale-95');
-                    panel.classList.add('scale-100');
-                });
-                closeBtn.focus();
-            }
-
-            function closeAlbum() {
-                modal.classList.add('opacity-0');
-                panel.classList.remove('scale-100');
-                panel.classList.add('scale-95');
-                setTimeout(function () {
-                    modal.classList.add('hidden');
-                    modal.classList.remove('flex');
-                    document.body.style.overflow = '';
-                    if (lastTrigger) lastTrigger.focus();
-                }, 300);
-            }
-
-            closeBtn.addEventListener('click', closeAlbum);
-            modal.addEventListener('click', function (e) { if (e.target === modal) closeAlbum(); });
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeAlbum();
-            });
-        })();
-    </script>
-
-    <!-- 共用頁尾（內容在 site.js） -->
-    <script src="site.js" data-part="footer" data-current="photography" data-no-home></script>
+    <script src="content.js?v=2"></script>
+    <script src="viewer.js?v=2"></script>
+    <script src="albums.js?v=2"></script>
 </body>
 </html>

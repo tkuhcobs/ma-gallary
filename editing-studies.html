@@ -1,71 +1,40 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth">
+<html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- ===== SEO 搜尋引擎最佳化設定 ===== -->
     <title>EDITING STUDIES | SOFTLY, STILL by mxt.</title>
     <meta name="description" content="馬寶寶的剪輯習作。">
-    <meta name="keywords" content="馬寶寶, 畫作展示, 藝術創作, 設計理念, 畫廊, 創作紀錄">
     <meta name="author" content="馬寶寶">
     <meta name="robots" content="index, follow">
-
-    <!-- Open Graph (FB / Line 分享時顯示的卡片) -->
+    <meta name="theme-color" content="#FAF9F6">
     <meta property="og:type" content="website">
     <meta property="og:title" content="EDITING STUDIES | SOFTLY, STILL by mxt.">
     <meta property="og:description" content="馬寶寶的剪輯習作。">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:image" content="https://tkuhcobs.github.io/ma-gallary/index_pic/1.jpg">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Inter & Noto Serif TC -->
+    <link rel="icon" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Noto+Sans+TC:wght@400&family=Noto+Serif+TC:wght@400&display=swap">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
-<body class="bg-warm-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-slate-200">
+<body>
+    <script src="site.js?v=2" data-part="nav" data-current="editing-studies"></script>
 
-    <!-- 共用導覽列（內容在 site.js） -->
-    <script src="site.js" data-part="nav" data-current="editing-studies"></script>
-
-    <!-- 標題：與頂列的間隔和首頁相同（桌機 24px、手機 16px，從分類導覽列下緣算起） -->
-    <header class="max-w-4xl mx-auto px-6 pt-4 md:pt-6 pb-4 md:pb-6 w-full">
-        <h1 class="font-serif text-3xl md:text-4xl text-slate-900 font-normal tracking-[0.06em]">EDITING STUDIES</h1>
-    </header>
-
-    <!-- Main Content Area -->
-    <main class="max-w-4xl mx-auto px-6 pb-24 w-full flex-grow">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 pb-4 border-b border-warm-200/50">
-            <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">
-                展示列表 (<span id="itemCount">0</span>)
-            </div>
-            <div class="flex items-center space-x-2">
-                <button id="collapseAllBtn" class="text-xs text-slate-500 hover:text-slate-800 px-3 py-1.5 rounded-md hover:bg-warm-100 transition">
-                    全部折疊
-                </button>
-                <span class="text-warm-200">|</span>
-                <button id="expandAllBtn" class="text-xs text-slate-500 hover:text-slate-800 px-3 py-1.5 rounded-md hover:bg-warm-100 transition">
-                    全部展開
-                </button>
-            </div>
-        </div>
-
-        <div id="accordionContainer" class="space-y-4"></div>
-
-        <div id="emptyState" class="hidden text-center py-16 px-4 border border-dashed border-warm-200 rounded-2xl">
-            <i class="fa-regular fa-folder-open text-3xl text-slate-300 mb-3"></i>
-            <p class="text-slate-500 text-sm">目前沒有任何項目</p>
-        </div>
+    <main id="main">
+        <header class="title">
+            <h1>Editing Studies</h1>
+            <p>剪輯習作</p>
+        </header>
+        <div id="works" class="works"></div>
     </main>
 
-    <!-- 共用頁尾（內容在 site.js） -->
-    <script src="site.js" data-part="footer" data-current="editing-studies" data-no-home></script>
+    <script src="site.js?v=2" data-part="footer"></script>
 
     <!-- 內容在 data/editing-studies.json，用 Pages CMS 編輯 -->
-    <script src="content.js"></script>
-    <script src="works.js" data-src="data/editing-studies.json"></script>
+    <script src="content.js?v=2"></script>
+    <script src="viewer.js?v=2"></script>
+    <script src="works.js?v=2" data-src="data/editing-studies.json"></script>
 </body>
 </html>

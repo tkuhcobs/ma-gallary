@@ -33,13 +33,13 @@ components:
       - { name: title, label: 主標題, type: string, required: true }
       - { name: subtitle, label: 副標題／日期, type: string }
       - name: image
-        label: 列表小圖
-        description: 留空會用第一張作品照片
+        label: 代表圖
+        description: 沒有上傳作品照片時才會顯示這張
         type: image
         options: { media: works }
       - name: imageUrl
-        label: 列表小圖網址
-        description: 選填。圖片在別的網站時才填，有上傳小圖時不會使用
+        label: 代表圖網址
+        description: 選填。圖片在別的網站時才填，有上傳代表圖或作品照片時不會使用
         type: string
       - { name: description, label: 文字內容, type: text }
       - name: photos

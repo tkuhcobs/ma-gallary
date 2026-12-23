@@ -15,3 +15,15 @@ function mediaUrl(path) {
     if (/^(https?:)?\/\//i.test(path)) return path;
     return path.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');
 }
+
+// 建立照片：載入後淡入，載入失敗時呼叫 onFail
+function makePhoto(src, alt, onFail) {
+    var img = new Image();
+    img.className = 'photo';
+    img.alt = alt;
+    img.loading = 'lazy';
+    img.onload = function () { img.classList.add('in'); };
+    if (onFail) img.onerror = onFail;
+    img.src = src;
+    return img;
+}
