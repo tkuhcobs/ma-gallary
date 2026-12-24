@@ -99,6 +99,7 @@ main { flex: 1; width: 100%; }
 .work-media img { width: auto; max-height: 88vh; aspect-ratio: auto 3 / 2; }
 .work-media img:not(.in) { width: 100%; background: #F1EEE8; opacity: 1; }
 .work-media iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #ECE8E1; }
+.work-media video { display: block; max-width: 100%; max-height: 88vh; background: #ECE8E1; }
 .label { align-self: start; position: sticky; top: 40px; padding-top: 16px; border-top: 1px solid var(--ink); }
 .label h2 { font: 400 clamp(22px, 1.9vw, 28px)/1.5 var(--serif); text-wrap: balance; }
 .label .when { margin-top: 4px; font-size: 14px; color: var(--soft); }

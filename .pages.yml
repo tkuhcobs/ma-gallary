@@ -7,6 +7,13 @@ media:
     categories: [image]
     rename: safe
     maxsize: 10MB
+  - name: videos
+    label: 作品影片
+    input: videos
+    output: /videos
+    extensions: [mp4, webm]
+    rename: safe
+    maxsize: 20MB
   - name: photography
     label: 攝影相簿照片
     input: photography
@@ -46,9 +53,14 @@ components:
         label: 作品照片
         type: image
         options: { media: works, multiple: true }
+      - name: videos
+        label: 上傳影片
+        description: MP4 或 WebM，每個檔案 20 MB 以內。更大的影片請用下面的 YouTube 連結
+        type: file
+        options: { media: videos, multiple: true }
       - name: youtube
         label: YouTube 影片連結
-        description: 影片請先上傳到 YouTube，再把連結貼在這裡
+        description: 選填。較大的影片先上傳到 YouTube，再把連結貼在這裡
         type: string
 
 content:

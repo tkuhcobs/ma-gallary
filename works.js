@@ -41,6 +41,17 @@
             media.appendChild(b);
         });
 
+        (item.videos || []).map(mediaUrl).filter(Boolean).forEach(function (src) {
+            var v = el('video');
+            v.controls = true;
+            v.playsInline = true;
+            v.preload = 'metadata';   // 先只讀取畫面和長度，按播放才下載整支影片
+            v.setAttribute('aria-label', (item.title || '') + '（影片）');
+            v.onerror = function () { v.replaceWith(el('p', 'text', '這支影片無法播放')); };
+            v.src = src;
+            media.appendChild(v);
+        });
+
         var yt = youTubeId(item.youtube);
         if (yt) {
             var f = el('iframe');
