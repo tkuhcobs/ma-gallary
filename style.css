@@ -5,6 +5,8 @@
     --ink: #222827;       /* 主要文字，取自簽名 logo 的墨色 */
     --soft: #68655F;      /* 次要文字 */
     --line: #E2DED7;      /* 細線 */
+    --stone: #DCDAD6;     /* 頂列的淺灰 */
+    --stone-soft: #55524D; /* 頂列上的次要文字 */
     --display: "Libre Caslon Display", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
     --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
     --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
@@ -15,7 +17,7 @@
 @view-transition { navigation: auto; }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--wall); -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+html { background: var(--wall); -webkit-text-size-adjust: 100%; }
 html:has(dialog[open]) { overflow: hidden; }
 body {
     margin: 0; min-height: 100vh; min-height: 100svh;
@@ -46,13 +48,17 @@ main { flex: 1; width: 100%; }
 .icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---- 頂列 ---- */
-.hd { display: flex; align-items: center; justify-content: space-between; gap: 32px; min-height: var(--hd); padding: 0 var(--gutter); }
+/* 淺灰底加上極淡的紙紋 */
+.hd {
+    background: var(--stone) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .18 .5 0 0 0 -.14'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    display: flex; align-items: center; justify-content: space-between; gap: 32px; min-height: var(--hd); padding: 0 var(--gutter);
+}
 .hd-brand { display: flex; align-items: center; gap: 18px; min-height: 44px; }
 .hd-brand img { height: 46px; width: auto; }
 .hd-name { font: 400 19px/1.2 var(--display); letter-spacing: .06em; white-space: nowrap; }
-.hd-name span { margin-left: .5em; letter-spacing: .02em; color: var(--soft); }
+.hd-name span { margin-left: .5em; letter-spacing: .02em; color: var(--stone-soft); }
 .hd-nav { display: flex; gap: clamp(20px, 2.6vw, 40px); }
-.hd-nav a { display: flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--soft); white-space: nowrap; transition: color .2s; }
+.hd-nav a { display: flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--stone-soft); white-space: nowrap; transition: color .2s; }
 .hd-nav a span { padding-bottom: 1px; border-bottom: 1px solid transparent; }
 .hd-nav a:hover, .hd-nav a[aria-current] { color: var(--ink); }
 .hd-nav a[aria-current] span { border-color: currentColor; }
@@ -61,7 +67,7 @@ main { flex: 1; width: 100%; }
 
 /* ---- 首頁 ---- */
 .home {
-    --fh: min(100svh - var(--hd) - 170px, (50vw - 80px) * 1.25);
+    --fh: min(100svh - var(--hd) - 214px, (50vw - 80px) * 1.25);
     --fw: calc(max(var(--fh), 380px) * .8);
     display: grid; grid-template-columns: auto 1fr; align-content: center;
     column-gap: clamp(40px, 5vw, 88px);
@@ -82,7 +88,6 @@ main { flex: 1; width: 100%; }
 .rooms { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
 .rooms a { display: block; transition: color .35s; }
 .rooms b { display: block; font: 400 clamp(40px, 5vw, 80px)/1.1 var(--display); letter-spacing: -.005em; }
-.rooms span { display: block; margin-top: 6px; font-size: 14px; color: var(--soft); }
 @media (hover: hover) { .rooms:hover a:not(:hover) { color: #A29D94; } }
 
 /* ---- 內頁標題 ---- */
@@ -150,16 +155,15 @@ dialog[open] { animation: show .4s var(--ease); }
     .hd-brand { width: 100%; min-height: var(--hd); justify-content: space-between; }
     .hd-brand img { height: 40px; }
     .hd-name { font-size: 17px; }
-    .hd-nav { width: 100%; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); }
+    .hd-nav { width: 100%; justify-content: space-between; gap: 8px; border-top: 1px solid #C6C3BD; }
     .hd-nav a { font-size: clamp(12px, 3.5vw, 14px); }
 
-    .home { --fh: min(46svh, (100vw - 40px) * 1.25); --fw: calc(max(var(--fh), 260px) * .8); display: block; padding: 4px var(--gutter) 0; }
+    .home { --fh: min(46svh, (100vw - 40px) * 1.25); --fw: calc(max(var(--fh), 260px) * .8); display: block; padding: 20px var(--gutter) 0; }
     .frame, .dots { margin-left: auto; margin-right: auto; }
     .dots { margin-top: 0; }
     .rooms { margin-top: 4px; }
     .rooms a { display: flex; align-items: baseline; justify-content: space-between; min-height: 56px; padding: 8px 0; border-top: 1px solid var(--line); }
     .rooms b { font-size: 28px; line-height: 40px; }
-    .rooms span { margin: 0; }
 
     .work { display: block; }
     .label { position: static; margin-top: 24px; }

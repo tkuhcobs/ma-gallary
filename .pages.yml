@@ -114,7 +114,7 @@ content:
     fields:
       - { name: items, label: 項目, component: work }
   - name: editing-studies
-    label: Editing Studies
+    label: Little Lives
     type: file
     path: data/editing-studies.json
     operations: false

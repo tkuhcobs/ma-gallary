@@ -12,7 +12,7 @@
         { key: 'artwork',         label: 'Artwork',         href: 'artwork.html' },
         { key: 'photography',     label: 'Photography',     href: 'photography.html' },
         { key: 'visual-diary',    label: 'Visual Diary',    href: 'visual-diary.html' },
-        { key: 'editing-studies', label: 'Editing Studies', href: 'editing-studies.html' }
+        { key: 'editing-studies', label: 'Little Lives',    href: 'editing-studies.html' }
     ];
     var SITE_TITLE = 'SOFTLY, STILL';
     var SITE_BY = 'by mxt.';

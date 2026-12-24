@@ -1,4 +1,4 @@
-/* Artwork / Visual Diary / Editing Studies 共用的展覽版型
+/* Artwork / Visual Diary / Little Lives 共用的展覽版型
  * 用法：<script src="works.js" data-src="data/artwork.json"></script>（先載入 content.js 和 viewer.js） */
 (function () {
     var src = document.currentScript.getAttribute('data-src');
