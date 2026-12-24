@@ -1,19 +1,22 @@
 {
   "items": [
     {
-      "title": "衝浪板-山與海",
-      "subtitle": "2026.9.21",
+      "title": "測試1 - 狗狗影片",
+      "subtitle": "超級可愛大狗狗療愈一天",
+      "image": "/works/sddefault.jpg",
       "imageUrl": "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=600&q=80",
-      "description": "衝浪，在山與海之間/線條，在山與海之間",
-      "photos": [],
-      "youtube": "https://www.youtube.com/watch?v=5qap5aO4i9A"
+      "description": "狗狗狗狗狗狗狗狗狗狗狗狗狗",
+      "photos": [
+        "/works/hqdefault-1.avif",
+        "/works/hqdefault.avif"
+      ],
+      "youtube": "https://youtu.be/eXet3dlffo0?si=BlbkBztu8txIiblQ"
     },
     {
       "title": "北歐風格空間規劃與光影探索",
       "subtitle": "Architecture & Interior",
       "imageUrl": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80",
       "description": "自然光影是建築中最珍貴的素材。透過溫暖的木質調與洗練的線條，打造充滿流動感與空間感的理想居所。",
-      "photos": [],
       "youtube": "https://www.youtube.com/watch?v=2Jb89iS4VzM"
     }
   ]
